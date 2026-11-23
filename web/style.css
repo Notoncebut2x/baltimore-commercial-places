@@ -43,10 +43,12 @@ html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystem
 .controls input:focus,
 .controls select:focus { outline: 2px solid #2563eb; outline-offset: -1px; border-color: transparent; }
 
-#detail {
+#sidebar-scroll {
   flex: 1;
-  padding: 18px 20px;
   overflow-y: auto;
+}
+#detail {
+  padding: 18px 20px;
 }
 #detail.empty .hint {
   color: #888;
@@ -228,3 +230,115 @@ html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystem
 .controls .slider output { font-weight: 600; font-variant-numeric: tabular-nums; }
 .controls .slider input[type="range"] { padding: 0; border: none; accent-color: #2563eb; }
 .controls .slider .note { margin: 0; color: #888; font-size: 11px; }
+
+#neighborhood-filter {
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fff;
+}
+#neighborhood-filter[hidden] { display: none; }
+#neighborhood-filter.active { border-color: #a020f0; }
+#neighborhood-filter summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+#neighborhood-summary {
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#neighborhood-filter.active #neighborhood-summary { color: #a020f0; font-weight: 600; }
+#neighborhood-filter .multi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+#neighborhood-list {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+#neighborhood-list label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+#neighborhood-list label[hidden] { display: none; }
+#neighborhood-list label:hover { background: #f3f4f6; }
+#neighborhood-list input { margin: 0; accent-color: #a020f0; }
+#neighborhood-list .name { flex: 1; }
+#neighborhood-list .n { color: #888; font-variant-numeric: tabular-nums; }
+#neighborhood-clear {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+#neighborhood-clear:hover { background: #f3f4f6; }
+
+.hex-legend {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  font-size: 12px;
+  color: #333;
+  min-width: 150px;
+}
+.hex-legend .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.hex-legend select { font: inherit; font-size: 12px; padding: 1px 4px; border: 1px solid #d0d0d0; border-radius: 4px; }
+.hex-legend ul { list-style: none; margin: 0; padding: 0; }
+.hex-legend li { display: flex; align-items: center; gap: 6px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.hex-legend li.hint { color: #888; }
+.hex-legend .swatch { width: 14px; height: 12px; border: 1px solid rgba(0, 0, 0, 0.15); }
+.hex-legend .readout { margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee; color: #666; font-variant-numeric: tabular-nums; }
+
+#nbhd-chart {
+  padding: 14px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #fff;
+}
+#nbhd-chart[hidden] { display: none; }
+#nbhd-chart h3 { margin: 0; font-size: 14px; font-weight: 600; }
+#nbhd-chart .sub { margin: 2px 0 10px; color: #666; font-size: 12px; }
+#nbhd-chart .note { margin: 8px 0 0; color: #888; font-size: 11px; }
+#nbhd-chart-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+#nbhd-chart-bars li.hint { color: #888; font-size: 12px; }
+#nbhd-chart-bars button {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 3px 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  color: #1a1a1a;
+  text-align: left;
+  cursor: pointer;
+}
+#nbhd-chart-bars button:disabled { cursor: default; }
+#nbhd-chart-bars button:hover { background: #f3f4f6; }
+#nbhd-chart-bars .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#nbhd-chart-bars .track { height: 12px; }
+/* Square at the baseline, rounded at the data end. */
+#nbhd-chart-bars .bar { display: block; height: 100%; min-width: 2px; background: #a020f0; border-radius: 0 4px 4px 0; }
+#nbhd-chart-bars button:hover .bar { background: #7a10b8; }
+#nbhd-chart-bars .value { color: #555; font-variant-numeric: tabular-nums; }

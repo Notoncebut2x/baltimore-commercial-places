@@ -55,7 +55,7 @@ fast partial reruns.
 ## Setup
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv  # macOS has no bare `python` outside a venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -101,6 +101,12 @@ From the project root, with the virtualenv active (`source .venv/bin/activate`):
 
    `--min-confidence` takes a value from 0 to 1 and only affects what goes on
    the map; the DuckDB table is left unchanged.
+
+   The export also tags each place with its Baltimore Neighborhood Statistical
+   Area, from the shapefile in `data/Neighborhood_Statistical_Area_(NSA)_Boundaries/`
+   (Open Baltimore), and writes simplified boundaries to
+   `web/neighborhoods.geojson` (committed; it only changes if the NSA
+   shapefile does) for the map's neighborhood filter.
 
 2. Serve the `web/` directory over HTTP — browsers won't `fetch()` it directly
    from `file://`:

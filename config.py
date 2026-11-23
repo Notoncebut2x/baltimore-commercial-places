@@ -21,6 +21,12 @@ SQL_DIR: Final[Path] = PROJECT_ROOT / "sql"
 LOG_DIR: Final[Path] = PROJECT_ROOT / "logs"
 
 BOUNDARY_PATH: Final[Path] = DATA_DIR / "baltimore_boundary.geojson"
+# Baltimore City Neighborhood Statistical Areas (NSA), from Open Baltimore.
+# Used to tag each exported place with its neighborhood.
+NSA_SHAPEFILE: Final[Path] = (
+    DATA_DIR / "Neighborhood_Statistical_Area_(NSA)_Boundaries"
+    / "Neighborhood_Statistical_Area_(NSA)_Boundaries.shp"
+)
 # One raw parquet per Overture release: overture_places_<release>.parquet.
 # Old releases are kept because Overture deletes them from S3 after ~60 days.
 RAW_PLACES_DIR: Final[Path] = DATA_DIR / "raw"
